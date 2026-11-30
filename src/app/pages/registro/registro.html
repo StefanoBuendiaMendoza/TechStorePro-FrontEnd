@@ -1,0 +1,32 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <span class="brand-icon">🖥️</span>
+    <h2>Crear Cuenta</h2>
+    <p class="subtitle">Únete a TechStore Pro y empieza a comprar</p>
+
+    @if (error()) {
+      <div class="error-msg">⚠️ {{ error() }}</div>
+    }
+
+    <div class="form-group">
+      <label>Nombre Completo</label>
+      <input type="text" [(ngModel)]="modelo.nombre">
+    </div>
+
+    <div class="form-group">
+      <label>Correo Electrónico</label>
+      <input type="email" [(ngModel)]="modelo.email">
+    </div>
+
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="modelo.password">
+    </div>
+
+    <button class="btn-primary" (click)="registrarse()">Registrarme</button>
+
+    <div class="divider"><span>o</span></div>
+
+    <p class="link-text">¿Ya tienes cuenta? <a (click)="irALogin()">Inicia sesión aquí</a></p>
+  </div>
+</div>

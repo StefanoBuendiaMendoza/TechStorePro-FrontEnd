@@ -1,0 +1,37 @@
+<div class="carrito-container">
+  <h1>Mi Carrito</h1>
+  <p class="carrito-subtitle">Revisa tus productos antes de confirmar tu pedido</p>
+
+  @if (mensaje()) {
+    <div class="alert">✅ {{ mensaje() }}</div>
+  }
+
+  @if (carritoService.carrito() && carritoService.carrito().items?.length > 0) {
+    <div class="items-list">
+      @for (item of carritoService.carrito().items; track item.id) {
+        <div class="item">
+          <img [src]="item.producto.imagenUrl" alt="{{item.producto.nombre}}">
+          <div class="info">
+            <strong>{{ item.producto.nombre }}</strong>
+            <p>Cantidad: {{ item.cantidad }} unidad(es)</p>
+          </div>
+          <div class="price">{{ item.producto.precio * item.cantidad }}</div>
+        </div>
+      }
+    </div>
+
+    <div class="total-section">
+      <span class="total-label">Total a pagar</span>
+      <span class="total-amount">{{ calcularTotal() }}</span>
+    </div>
+
+    <button class="btn-checkout" (click)="confirmar()">
+      <span>✅</span> Confirmar Pedido
+    </button>
+  } @else {
+    <p class="empty-cart">
+      Tu carrito está vacío.<br>
+      <a routerLink="/catalogo">Explora nuestro catálogo →</a>
+    </p>
+  }
+</div>

@@ -1,0 +1,85 @@
+<nav class="navbar">
+  <a routerLink="/catalogo" class="brand">
+    <span>🖥️</span> TechStore Pro
+  </a>
+
+  <div class="nav-links">
+    @if (authService.estaAutenticado()) {
+
+      @if (authService.rolUsuario() !== 'ADMIN') {
+        <button class="btn-carrito-nav" (click)="abrirCarrito()">
+          <span>🛒</span> Carrito
+          @if (carritoService.cantidadItems() > 0) {
+            <span class="badge">{{ carritoService.cantidadItems() }}</span>
+          }
+        </button>
+      }
+
+      @if (authService.rolUsuario() === 'ADMIN') {
+        <a routerLink="/admin">⚙️ Admin</a>
+      }
+      <span class="welcome">👋 {{ authService.nombreUsuario() }}</span>
+      <button class="btn-logout" (click)="logout()">Salir</button>
+    } @else {
+      <a routerLink="/login">🔐 Entrar</a>
+      <a routerLink="/registro">📝 Registro</a>
+    }
+  </div>
+</nav>
+
+<div class="main-content">
+  <router-outlet />
+</div>
+
+<!-- MODAL DEL CARRITO -->
+@if (mostrarCarrito()) {
+  <div class="modal-overlay" (click)="cerrarCarrito()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h2>🛒 Tu Carrito</h2>
+        <button class="btn-cerrar" (click)="cerrarCarrito()">✖</button>
+      </div>
+
+      @if (mensajeCarrito()) {
+        <div class="alert-carrito">{{ mensajeCarrito() }}</div>
+      }
+
+      @if (carritoService.carrito() && carritoService.carrito().items?.length > 0) {
+        <div class="items-list">
+          @for (item of carritoService.carrito().items; track item.id) {
+            <div class="item-row">
+              <img [src]="item.producto.imagenUrl" alt="{{item.producto.nombre}}">
+              <div class="item-info">
+                <strong>{{ item.producto.nombre }}</strong>
+                <small>S/. {{ item.producto.precio }}</small>
+              </div>
+              <div class="item-controls">
+                <button (click)="cambiarCantidad(item.producto.id, item.cantidad, -1)">−</button>
+                <span>{{ item.cantidad }}</span>
+                <button (click)="cambiarCantidad(item.producto.id, item.cantidad, 1)">+</button>
+              </div>
+              <div class="item-subtotal">
+                S/. {{ item.producto.precio * item.cantidad }}
+              </div>
+              <button class="btn-trash" (click)="eliminarItem(item.producto.id)">🗑️</button>
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-total">
+            <span class="modal-total-label">Total a pagar</span>
+            <span class="modal-total-amount">
+              S/. {{ carritoService.carrito().items.reduce((sum, it) => sum + (it.producto.precio * it.cantidad), 0) }}
+            </span>
+          </div>
+          <button class="btn-confirm" (click)="confirmar()">✅ Confirmar Pedido</button>
+        </div>
+      } @else {
+        <p class="empty-cart">Tu carrito está vacío.<br>Agrega productos desde el catálogo.</p>
+      }
+
+    </div>
+  </div>
+}

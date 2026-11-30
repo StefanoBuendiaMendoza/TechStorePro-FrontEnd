@@ -1,0 +1,242 @@
+.carrito-container {
+  padding: 40px 30px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.carrito-container h1 {
+  color: #1e293b;
+  margin-bottom: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.carrito-subtitle {
+  color: #64748b;
+  margin-bottom: 28px;
+  font-size: 16px;
+}
+
+.alert {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  color: #1e40af;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.4s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid #e2e8f0;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.item:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+
+.item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.info {
+  flex-grow: 1;
+  min-width: 0;
+}
+.info strong {
+  display: block;
+  font-size: 16px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+.info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 20px;
+  color: #059669;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.price::before {
+  content: 'S/. ';
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.total-section {
+  margin-top: 28px;
+  padding: 24px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.total-amount {
+  font-size: 28px;
+  font-weight: 800;
+  color: #059669;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+.total-amount::before {
+  content: 'S/. ';
+  font-size: 18px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.btn-checkout {
+  width: 100%;
+  background: #10b981;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-checkout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+.btn-checkout:active {
+  transform: translateY(0);
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 80px 20px;
+  color: #94a3b8;
+  font-size: 16px;
+}
+.empty-cart::before {
+  content: '🛒';
+  display: block;
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+.empty-cart a {
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid #bfdbfe;
+  transition: all 0.2s;
+}
+.empty-cart a:hover {
+  color: #2563eb;
+  border-color: #3b82f6;
+}
+
+@media (max-width: 600px) {
+  .carrito-container {
+    padding: 20px 16px;
+  }
+  .carrito-container h1 {
+    font-size: 24px;
+  }
+  .item {
+    flex-wrap: nowrap;
+    padding: 14px;
+    gap: 12px;
+  }
+  .item img {
+    width: 60px;
+    height: 60px;
+  }
+  .info strong {
+    font-size: 14px;
+  }
+  .info p {
+    font-size: 12px;
+  }
+  .price {
+    font-size: 16px;
+  }
+  .total-section {
+    padding: 18px;
+  }
+  .total-label {
+    font-size: 15px;
+  }
+  .total-amount {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .item {
+    flex-wrap: wrap;
+  }
+  .item img {
+    width: 52px;
+    height: 52px;
+  }
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+  .price {
+    width: 100%;
+    text-align: right;
+    margin-top: 4px;
+  }
+}

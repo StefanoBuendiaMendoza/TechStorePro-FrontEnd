@@ -1,0 +1,35 @@
+<div class="catalogo-container">
+  <h1>Catálogo TechStore</h1>
+  <p class="catalogo-subtitle">Descubre los mejores productos tecnológicos al mejor precio</p>
+
+  @if (mensaje()) {
+    <div class="alert">{{ mensaje() }}</div>
+  }
+
+  @if (cargando()) {
+    <p class="loading-state">Cargando productos</p>
+  } @else if (productos().length > 0) {
+    <div class="grid">
+      @for (p of productos(); track p.id) {
+        <div class="card">
+          <img [src]="p.imagenUrl" [alt]="p.nombre" class="card-img">
+          <div class="card-body">
+            <h3>{{ p.nombre }}</h3>
+            <p class="descripcion">{{ p.descripcion }}</p>
+            <div class="footer-card">
+              <span class="precio">{{ p.precio }}</span>
+              <span class="stock">📦 Stock: {{ p.stock }}</span>
+            </div>
+            @if (authService.rolUsuario() !== 'ADMIN') {
+              <button class="btn-add" (click)="agregar(p.id)">
+                <span>➕</span> Agregar al Carrito
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="empty-state">No hay productos disponibles en este momento.<br>¡Vuelve pronto!</p>
+  }
+</div>
